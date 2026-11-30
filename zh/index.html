@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="高立恒的 AI 研究与工程简历：大语言模型、智能体、检索及评测。">
+  <title>高立恒 | AI 研究与工程开发</title>
+  <link rel="canonical" href="https://kolihhan.github.io/zh/">
+  <link rel="alternate" hreflang="en" href="https://kolihhan.github.io/">
+  <link rel="alternate" hreflang="zh-CN" href="https://kolihhan.github.io/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://kolihhan.github.io/">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <nav aria-label="语言与操作">
+      <div class="languages">
+        <a href="/" lang="en" >English</a>
+        <a href="/zh/" lang="zh-CN" aria-current="page">简体中文</a>
+      </div>
+      <button type="button" onclick="window.print()">打印 / 保存 PDF</button>
+    </nav>
+    <header>
+      <h1>高立恒</h1>
+      <p class="headline">AI 研究与工程开发</p>
+      <p class="focus">国立清华大学硕士 · 大语言模型 · NLP · 智能体 · 检索与评测</p>
+      <div class="contact">马来西亚籍<span class="sep" aria-hidden="true">·</span><a href="tel:+60174246282">+60 17-424 6282</a><span class="sep" aria-hidden="true">·</span><a href="mailto:lihhanko526@gmail.com">lihhanko526@gmail.com</a><span class="sep" aria-hidden="true">·</span><a href="https://github.com/kolihhan">GitHub</a><span class="sep" aria-hidden="true">·</span><a href="https://www.linkedin.com/in/ko-lih-han-748993241">LinkedIn</a></div>
+    </header>
+    <section><h2>AI 科研与项目经历</h2><article><div class="entry"><h3><a href="https://github.com/kolihhan/small-agent-qlora">大模型智能体微调与评测（Small-Agent QLoRA）</a></h3></div><p class="stack">Qwen3.5-9B · PEFT / QLoRA · Agent 评测</p><ul><li>构建支持网页搜索、文档读取、文件检查及受限 Python 执行的智能体，加入步数限制、参数校验与轨迹记录。</li><li>在同条件 GAIA100 验证实验中，微调后的模型<strong>正确回答数从 18 增至 29</strong>，工具调用次数从 724 降至 546。</li><li>利用失败轨迹中的样本进行 QLoRA 微调，在 200 个受控任务上将成功率从 34.5% 提升至 62.0%。</li></ul></article><article><div class="entry"><h3><a href="https://github.com/kolihhan/semantic-text2sql-agent">Semantic Text-to-SQL｜自然语言转 SQL</a></h3></div><p class="stack">Qwen3.5-9B · LangGraph · SQLite</p><ul><li>构建基于数据库 Schema 的 SQL 智能体，实现确定性校验、最多两次修复与 SQLite 只读执行。</li><li>在 BIRD DEV100 上，<strong>执行结果匹配准确率从 33% 提升至 39%</strong>，执行成功率从 75% 提升至 90%；修复 6 条错误查询，未引入回退。</li><li>另在 DEV300 实验中比较结构化恢复与校验修复：分别答对 161 和 151 条，可执行查询分别为 274 和 294 条。</li></ul></article><article><div class="entry"><h3><a href="https://github.com/kolihhan/local-rag-search">Hybrid Retrieval Evaluation｜混合检索评测</a></h3></div><p class="stack">BM25 · 稠密检索 · RRF</p><ul><li>在 5,189 篇文档、64 条查询上对比词法、稠密和混合检索；融合后 <strong>Recall@10 从 0.734 提升至 0.763</strong>，MRR@20 从 0.679 提升至 0.742。</li></ul></article><article><div class="entry"><h3>硕士论文｜基於職場階層與情境脈絡之聽者隱含意圖解析</h3></div><p class="stack">国立清华大学 · NLP · 图学习 · 知识图谱</p><ul><li>构建对话状态图表示说话者与听者状态，检索角色和情境知识，引导 Llama 3.1-8B 判断隐含意图。</li><li>在 400 条仅提供目标话语的样本上，融合两类知识后，<strong>语义 F1 从 0.644 提升至 0.682</strong>。</li></ul></article></section><section><h2>教育背景</h2><article><div class="entry"><h3>国立清华大学（NTHU）</h3><span class="date">2026.06</span></div><p class="stack">信息系统与应用硕士  |  GPA 4.09/4.3</p></article><article><div class="entry"><h3>中华大学</h3><span class="date">2024.06</span></div><p class="stack">计算机科学与信息工程学士  |  GPA 3.9/4.0</p></article></section><section><h2>软件工程经历</h2><article><div class="entry"><h3>Kahap Inc｜软件开发工程师（兼职）</h3><span class="date">2022.08 – 2026.08</span></div><ul><li>开发并维护 Laravel/Vue.js 生产反馈平台的核心功能；接入 GPT-SoVITS，并在语音合成前校验输入。</li><li>负责应用部署、队列 Worker、定时任务、数据库迁移、SSL 续期及 Linux 线上故障排查。</li></ul></article><article><div class="entry"><h3>Pac Com Solution｜全栈开发实习生</h3><span class="date">2021.06 – 2022.01</span></div><ul><li>参与生产环境 Laravel/Vue.js POS 系统的后端业务逻辑和前端功能开发。</li></ul></article></section><section><h2>专业技能</h2><div class="skill"><b>AI / NLP</b><span>LLM 评测、工具调用智能体、RAG、混合检索、QLoRA、Transformers、图神经网络、知识图谱</span></div><div class="skill"><b>工程开发</b><span>Python、LangGraph、FastAPI、llama.cpp、pytest、Git、Linux、SQL、MySQL、SQLite、PHP、Laravel、Vue.js、REST API</span></div><div class="skill"><b>语言</b><span>中文（母语）、英语（流利）、马来语（中级）</span></div></section>
+  </main>
+</body>
+</html>

@@ -3,12 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=/resume.pdf">
-  <link rel="canonical" href="/resume.pdf">
-  <title>Ko Lih Han - Resume</title>
+  <meta name="description" content="Ko Lih Han — AI research and engineering, LLM agents, NLP, retrieval and evaluation.">
+  <title>Ko Lih Han | AI Research &amp; Engineering</title>
+  <link rel="canonical" href="https://kolihhan.github.io/">
+  <link rel="alternate" hreflang="en" href="https://kolihhan.github.io/">
+  <link rel="alternate" hreflang="zh-CN" href="https://kolihhan.github.io/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://kolihhan.github.io/">
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <p><a href="/resume.pdf">Open resume</a></p>
-  <script>window.location.replace('/resume.pdf');</script>
+  <main>
+    <nav aria-label="Language and actions">
+      <div class="languages">
+        <a href="/" lang="en" aria-current="page">English</a>
+        <a href="/zh/" lang="zh-CN" >简体中文</a>
+      </div>
+      <button type="button" onclick="window.print()">Print / save PDF</button>
+    </nav>
+    <header>
+      <h1>Ko Lih Han</h1>
+      <p class="headline">AI Research &amp; Engineering</p>
+      <p class="focus">NTHU M.S. · LLM Agents · NLP · Retrieval · Evaluation</p>
+      <div class="contact">Malaysia<span class="sep" aria-hidden="true">·</span><a href="tel:+60174246282">+60 17-424 6282</a><span class="sep" aria-hidden="true">·</span><a href="mailto:lihhanko526@gmail.com">lihhanko526@gmail.com</a><span class="sep" aria-hidden="true">·</span><a href="https://github.com/kolihhan">GitHub</a><span class="sep" aria-hidden="true">·</span><a href="https://www.linkedin.com/in/ko-lih-han-748993241">LinkedIn</a></div>
+    </header>
+    <section><h2>AI Research &amp; Selected Projects</h2><article><div class="entry"><h3><a href="https://github.com/kolihhan/small-agent-qlora">LLM Agent Fine-Tuning &amp; Evaluation</a></h3></div><p class="stack">Qwen3.5-9B · PEFT / QLoRA · Tool Use</p><ul><li>Built a bounded agent loop for web search, document and file inspection, and restricted Python, with argument validation and execution traces.</li><li>In a matched GAIA100 validation run, the fine-tuned agent improved from <strong>18 to 29 correct answers</strong> and reduced tool calls from 724 to 546.</li><li>Fine-tuned on examples from failed agent runs; success rose from 34.5% to 62.0% on 200 controlled tasks.</li></ul></article><article><div class="entry"><h3><a href="https://github.com/kolihhan/semantic-text2sql-agent">Semantic Text-to-SQL</a></h3></div><p class="stack">Qwen3.5-9B · LangGraph · SQLite</p><ul><li>Built a schema-grounded SQL agent with deterministic validation, up to two repairs, and read-only execution.</li><li>On BIRD DEV100, execution-match accuracy improved from <strong>33% to 39%</strong> and execution success from 75% to 90%, with six fixes and no regressions.</li><li>Separate DEV300 experiment: structured recovery vs. guarded repair yielded 161 vs. 151 correct and 274 vs. 294 executable queries.</li></ul></article><article><div class="entry"><h3><a href="https://github.com/kolihhan/local-rag-search">Hybrid Retrieval Evaluation</a></h3></div><p class="stack">BM25 · Dense Retrieval · RRF</p><ul><li>Compared lexical, dense and hybrid retrieval on 5,189 documents and 64 queries; fusion improved <strong>Recall@10 from 0.734 to 0.763</strong> and MRR@20 from 0.679 to 0.742.</li></ul></article><article><div class="entry"><h3>M.S. Thesis — Implicit Intent in Workplace Dialogue</h3></div><p class="stack">National Tsing Hua University · NLP · Graph Learning · Knowledge Graphs</p><ul><li>Modeled speaker/listener states with dialogue graphs and retrieved role- and context-specific knowledge to guide Llama 3.1-8B.</li><li>Combining both knowledge sources raised <strong>semantic F1 from 0.644 to 0.682</strong> on 400 target-utterance-only cases.</li></ul></article></section><section><h2>Education</h2><article><div class="entry"><h3>National Tsing Hua University</h3><span class="date">Jun 2026</span></div><p class="stack">M.S. Information Systems &amp; Applications  |  GPA 4.09/4.3</p></article><article><div class="entry"><h3>Chung Hua University</h3><span class="date">Jun 2024</span></div><p class="stack">B.S. Computer Science &amp; Information Engineering  |  GPA 3.9/4.0</p></article></section><section><h2>Software Engineering Experience</h2><article><div class="entry"><h3>Kahap Inc  |  Software Developer (Part-time)</h3><span class="date">Aug 2022 – Aug 2026</span></div><ul><li>Developed and maintained production Laravel/Vue.js feedback features and integrated GPT-SoVITS speech synthesis with input validation.</li><li>Managed deployments, queue workers, scheduled jobs, database migrations, SSL renewal and Linux troubleshooting.</li></ul></article><article><div class="entry"><h3>Pac Com Solution  |  Full-Stack Developer Intern</h3><span class="date">Jun 2021 – Jan 2022</span></div><ul><li>Developed backend and frontend features for a production Laravel/Vue.js point-of-sale system.</li></ul></article></section><section><h2>Technical Skills</h2><div class="skill"><b>AI / NLP</b><span>LLM evaluation, tool-using agents, RAG, hybrid retrieval, QLoRA, Transformers, graph neural networks, knowledge graphs</span></div><div class="skill"><b>Engineering</b><span>Python, LangGraph, FastAPI, llama.cpp, pytest, Git, Linux, SQL, MySQL, SQLite, PHP, Laravel, Vue.js, REST APIs</span></div><div class="skill"><b>Languages</b><span>Chinese (native), English (fluent), Malay (intermediate)</span></div></section>
+  </main>
 </body>
 </html>

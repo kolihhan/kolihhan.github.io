@@ -1,4 +1,4 @@
-name: Deploy GitHub Pages
+name: Deploy bilingual resume site
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
@@ -21,42 +21,35 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-
-      - name: Sync canonical resume into branch
+      - uses: actions/checkout@v6
+      - name: Build bilingual static site
         run: |
-          curl --fail --location --retry 3 \
-            https://raw.githubusercontent.com/kolihhan/job-resources/main/resumes/resume-en-current.pdf \
-            --output resume.pdf
-          test -s resume.pdf
-          test "$(head -c 5 resume.pdf)" = '%PDF-'
-
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add resume.pdf
-          if git diff --cached --quiet; then
-            echo 'resume.pdf already matches canonical source'
-          else
-            git commit -m 'Sync canonical resume PDF'
-            git push
-          fi
-
-      - name: Build resume-only site
-        run: |
-          mkdir -p _site
-          cp index.html _site/index.html
-          cp resume.pdf _site/resume.pdf
+          mkdir -p _site/zh
+          cp index.html styles.css _site/
+          cp zh/index.html _site/zh/index.html
           touch _site/.nojekyll
-
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload site artifact
-        uses: actions/upload-pages-artifact@v4
+          # Preserve the historic URL, but never point the current HTML profile at a stale PDF.
+          cp resume.pdf _site/resume.pdf
+          # Refresh both PDF routes only if the canonical files pass the current content checks.
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+          mkdir -p /tmp/canonical-resume
+          ok=1
+          for lang in en zh; do
+            file="/tmp/canonical-resume/$lang.pdf"
+            if ! curl --fail --location --retry 2 "https://raw.githubusercontent.com/kolihhan/job-resources/main/resumes/resume-$lang-current.pdf" -o "$file"; then ok=0; continue; fi
+            if ! pdftotext -layout "$file" "/tmp/canonical-resume/$lang.txt"; then ok=0; continue; fi
+            if ! grep -q 'GPA 4.09/4.3' "/tmp/canonical-resume/$lang.txt" || ! grep -q 'GAIA100' "/tmp/canonical-resume/$lang.txt" || ! grep -q '546' "/tmp/canonical-resume/$lang.txt" || grep -Eq '3\.87|Graduation grade|incl\. thesis|含论文|毕业总评' "/tmp/canonical-resume/$lang.txt"; then ok=0; fi
+          done
+          if [ "$ok" = 1 ]; then
+            cp /tmp/canonical-resume/en.pdf _site/resume.pdf
+            cp /tmp/canonical-resume/zh.pdf _site/resume-zh.pdf
+          else
+            echo "::warning::Canonical PDFs are not yet verified; current bilingual HTML resumes remain available and printable."
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
-
-      - name: Deploy to GitHub Pages
+      - uses: actions/deploy-pages@v4
         id: deployment
-        uses: actions/deploy-pages@v4
