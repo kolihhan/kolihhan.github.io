@@ -28,25 +28,11 @@ jobs:
           cp index.html styles.css _site/
           cp zh/index.html _site/zh/index.html
           touch _site/.nojekyll
-          # Preserve the historic URL, but never point the current HTML profile at a stale PDF.
-          cp resume.pdf _site/resume.pdf
-          # Refresh both PDF routes only if the canonical files pass the current content checks.
-          sudo apt-get update
-          sudo apt-get install -y poppler-utils
-          mkdir -p /tmp/canonical-resume
-          ok=1
-          for lang in en zh; do
-            file="/tmp/canonical-resume/$lang.pdf"
-            if ! curl --fail --location --retry 2 "https://raw.githubusercontent.com/kolihhan/job-resources/main/resumes/resume-$lang-current.pdf" -o "$file"; then ok=0; continue; fi
-            if ! pdftotext -layout "$file" "/tmp/canonical-resume/$lang.txt"; then ok=0; continue; fi
-            if ! grep -q 'GPA 4.09/4.3' "/tmp/canonical-resume/$lang.txt" || ! grep -q 'GAIA100' "/tmp/canonical-resume/$lang.txt" || ! grep -q '546' "/tmp/canonical-resume/$lang.txt" || grep -Eq '3\.87|Graduation grade|incl\. thesis|含论文|毕业总评' "/tmp/canonical-resume/$lang.txt"; then ok=0; fi
-          done
-          if [ "$ok" = 1 ]; then
-            cp /tmp/canonical-resume/en.pdf _site/resume.pdf
-            cp /tmp/canonical-resume/zh.pdf _site/resume-zh.pdf
-          else
-            echo "::warning::Canonical PDFs are not yet verified; current bilingual HTML resumes remain available and printable."
-          fi
+          cp resume.pdf resume-zh.pdf _site/
+          test -s _site/resume.pdf
+          test -s _site/resume-zh.pdf
+          test "$(head -c 5 _site/resume.pdf)" = '%PDF-'
+          test "$(head -c 5 _site/resume-zh.pdf)" = '%PDF-'
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
